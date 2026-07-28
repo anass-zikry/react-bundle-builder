@@ -1,0 +1,118 @@
+// Design tokens as CSS custom properties.
+// Runtime-readable and themeable; every component references these via var(--*)
+// rather than hardcoding hex/spacing. Values calibrated against the Figma
+// (JYf61etQVqeseX7oY5alGz, frame 1735) and refined in the fidelity pass.
+
+:root {
+  // ---- Brand / accent ---- (exact values sampled from Figma frame 1735)
+  --color-brand: #4e2fd2; // primary purple (Checkout, financing pill, badges, accents)
+  --color-brand-strong: #3d1fb0; // darker purple (hover)
+  --color-brand-tint: #edf4ff; // light surface (open step panel, review panel)
+  --color-brand-border: #cdbdff;
+  --color-selected: rgba(78, 47, 210, 0.7); // 2px selected-card border (brand @ 70%)
+  --color-on-brand: #ffffff; // text/icons on brand-filled surfaces
+
+  // ---- Neutrals ----
+  --color-text: #1f1f1f; // primary text (titles, prices)
+  --color-text-muted: #5b6068; // secondary text / descriptions
+  --color-text-subtle: #9aa0ac; // eyebrows, struck labels
+  --color-text-disabled: #ced6de; // disabled controls, inactive stepper
+  --color-compare: #6f7882; // struck-through compare-at (PriceTag)
+  --color-bg: #ffffff; // page background
+  --color-page: #f4f6f9; // app canvas behind the columns
+  --color-surface: #ffffff; // cards + step rows
+  --color-surface-alt: #edf4ff; // open-step / review-panel surface
+  --color-control-bg: #f0f4f7; // quantity stepper button fill
+  --color-border: #e6e6ee; // card + divider borders
+  --color-border-strong: #d3d3df;
+  --color-border-muted: #ced6de; // review group dividers
+  --color-border-subtle: #e6ebf0; // disabled stepper outline
+  --color-divider: rgba(20, 20, 60, 0.06); // shipping row separators
+  --color-empty-overlay: rgba(255, 255, 255, 0.5); // review empty state fill
+  --color-swatch-border: rgba(0, 0, 0, 0.12);
+
+  // ---- Semantic ----
+  --color-sale: #d8392b; // struck-through compare-at price (exact from Figma)
+  --color-success: #0aa288;
+  --color-swatch-white: #f3f3f3;
+  --color-swatch-grey: #9ba0a6;
+  --color-swatch-black: #2b2b2b;
+
+  // ---- Opacity ----
+  --opacity-disabled: 0.55;
+
+  // ---- Radii ----
+  --radius-xxs: 3px; 
+  --radius-xs: 4px; 
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  // ---- Spacing scale (4px base) ----
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-3-5: 15px; // accordion panel insets, product grid gap
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  // ---- Typography ----
+  // Design uses Gilroy (body/titles) + TT Norms Pro (buttons), both commercial.
+  // Figtree is a free geometric sans that closely matches both; self-hosted, no CDN.
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --tracking-tight: 0.006em; // Gilroy titles use ~0.6px letter-spacing
+  --tracking-price: 0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.1em;
+  --fs-eyebrow: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 24px;
+  --fs-display: 32px;
+  --leading-snug: 1.3;
+  --leading-normal: 1.4;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  // ---- Component sizes ----
+  --size-thumb: 40px;
+  --size-step-icon: 34px;
+  --size-seal: 78px;
+  --size-product-image: 92px;
+  --size-product-image-sm: 72px;
+  --size-stepper-btn: 20px;
+  --size-stepper-btn-sm: 18px;
+  --size-swatch: 18px;
+
+  // ---- Elevation ----
+  --shadow-card: 0 1px 2px rgba(20, 20, 40, 0.04);
+  --shadow-panel: 0 8px 30px rgba(20, 20, 40, 0.08);
+  --shadow-card-hover: 0 6px 18px rgba(31, 31, 31, 0.08);
+  --shadow-brand-hover: 0 8px 18px rgba(78, 47, 210, 0.28);
+
+  // ---- Motion ----
+  --duration-fast: 0.12s;
+  --duration-normal: 0.15s;
+  --duration-medium: 0.2s;
+  --duration-slow: 0.3s;
+  --ease-default: ease;
+  --ease-emphasis: cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ---- Layout ----
+  --builder-max: 1240px;
+  --review-width: 360px;
+  --content-gap: 24px;
+  --space-header-top: 31px;
+}

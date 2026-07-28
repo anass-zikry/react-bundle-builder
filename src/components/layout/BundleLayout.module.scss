@@ -1,0 +1,51 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  min-height: 100%;
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-page);
+
+  @include media('tablet') {
+    padding: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--review-width);
+  gap: var(--content-gap);
+  max-width: var(--builder-max);
+  margin: 0 auto;
+  align-items: start;
+
+  // Single column on tablet and below: builder first, review below.
+  @include media('desktop') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header {
+  display: none;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-display);
+  margin: var(--space-header-top) auto 0;
+
+  @include media('tablet') {
+    display: block;
+  }
+}
+
+.builderCol {
+  min-width: 0;
+}
+
+.reviewCol {
+  position: sticky;
+  top: var(--space-6);
+
+  // Once stacked, the panel no longer sticks — it flows under the builder.
+  @include media('desktop') {
+    position: static;
+    top: auto;
+  }
+}

@@ -1,0 +1,112 @@
+@use '../../styles/mixins' as *;
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--size-product-image) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--duration-normal) var(--ease-default),
+    box-shadow var(--duration-medium) var(--ease-default),
+    transform var(--duration-medium) var(--ease-default);
+
+  // Selected state: 2px translucent brand-purple border (exact from Figma: #4E2FD2 @ 70%).
+  &[data-selected='true'] {
+    border-color: var(--color-selected);
+  }
+
+  // Subtle lift on hover (pointer devices only — no effect on touch).
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+
+  @include media('phone') {
+    grid-template-columns: var(--size-product-image-sm) 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  z-index: 1;
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: var(--size-product-image);
+    height: var(--size-product-image);
+    object-fit: contain;
+    border-radius: var(--radius-md);
+
+    @include media('phone') {
+      width: var(--size-product-image-sm);
+      height: var(--size-product-image-sm);
+    }
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.req {
+  font-weight: var(--fw-regular);
+  color: var(--color-text-subtle);
+}
+
+.desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+.learnMore {
+  align-self: flex-start;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--color-brand-strong);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+}

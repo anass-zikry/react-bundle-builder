@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) 10px var(--space-1) var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background var(--duration-fast) var(--ease-default),
+    transform 0.1s var(--ease-default);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+  &:active {
+    transform: scale(0.94);
+  }
+
+  // Subtle active affordance. (Spec: don't over-invest in selected-chip styling.)
+  &[data-active='true'] {
+    border-color: var(--color-text);
+  }
+}
+
+.swatch {
+  width: var(--size-swatch);
+  height: var(--size-swatch);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-swatch-border);
+  flex-shrink: 0;
+}
+
+.label {
+  white-space: nowrap;
+}

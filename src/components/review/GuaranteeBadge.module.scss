@@ -1,0 +1,28 @@
+.guarantee {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-seal);
+  height: var(--size-seal);
+  flex-shrink: 0;
+  color: var(--color-on-brand);
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.text {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}

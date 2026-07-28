@@ -1,0 +1,72 @@
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.financing {
+  align-self: flex-end;
+  padding: 3px 10px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-brand);
+  background: var(--color-brand);
+  border-radius: var(--radius-xxs);
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.totalText {
+  display: flex;
+  flex-direction: column;
+}
+
+.totalLabel {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.totalPrices {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.totalCompare {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-lg);
+}
+
+.totalActive {
+  display: inline-block;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-brand-strong);
+  // Pulse when the total recalculates (keyed remount replays this).
+  animation: total-pulse 0.32s var(--ease-default);
+}
+
+@keyframes total-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.savings {
+  align-self: center;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-success);
+  text-align: center;
+}

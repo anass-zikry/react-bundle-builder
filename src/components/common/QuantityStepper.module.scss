@@ -1,0 +1,86 @@
+@use "../../styles/mixins" as *;
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+
+  &[data-disabled="true"] {
+    opacity: var(--opacity-disabled);
+    background: var(--color-surface-alt);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-stepper-btn);
+  height: var(--size-stepper-btn);
+  border-radius: var(--radius-xs);
+  color: var(--color-text);
+  background: var(--color-control-bg);
+  padding: 0;
+  transition:
+    background var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    transform 0.08s var(--ease-default);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--color-brand-tint);
+      color: var(--color-brand-strong);
+    }
+  }
+
+  // Tactile press feedback (works on touch too).
+  &:active:not(:disabled) {
+    transform: scale(0.85);
+  }
+
+  &:disabled {
+    background: var(--color-surface);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+    border: 2px solid var(--color-border-subtle);
+  }
+
+  .stepper[data-size="sm"] & {
+    width: var(--size-stepper-btn-sm);
+    height: var(--size-stepper-btn-sm);
+  }
+
+  &[data-variant="secondary"] {
+    background: var(--color-surface);
+    color: var(--color-text-disabled);
+  }
+}
+
+.value {
+  min-width: 26px;
+  text-align: center;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+
+  .stepper[data-size="sm"] & {
+    min-width: 22px;
+    font-size: var(--fs-sm);
+  }
+}
+
+.valueInner {
+  display: inline-block;
+  animation: qty-pop var(--duration-medium) var(--ease-default);
+}
+
+@keyframes qty-pop {
+  from {
+    transform: scale(0.55);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
